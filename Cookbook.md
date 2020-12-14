@@ -1,5 +1,3 @@
-# py4cytoscape Cookbook
-
 py4cytoscape functions are described in the [py4cytoscape Manual](https://py4cytoscape.readthedocs.io). While each function is presented along with examples and descriptions of parameters, return values and exceptions, it's often valuable to see how functions
 can be used together or in specific contexts.
 
