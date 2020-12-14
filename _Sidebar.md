@@ -1,2 +1,2 @@
-# [Cookbook](Cookbook)
+## [Cookbook](Cookbook)
 [First Recipe](First-Recipe)
