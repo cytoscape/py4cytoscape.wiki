@@ -1,8 +1,8 @@
-Recipe Name
-Intent
-Motivation
-Applicability
-Consequences
-Implications
-Sample Code
-Related Recipes
+* Recipe Name
+* Intent
+* Motivation
+* Applicability
+* Consequences
+* Implications
+* Sample Code
+* Related Recipes
