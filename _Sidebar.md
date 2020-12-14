@@ -1,3 +1,2 @@
 # [Cookbook](Cookbook)
-## Recipe 1
-## Recipe 2
+[First Recipe](First Recipe)
