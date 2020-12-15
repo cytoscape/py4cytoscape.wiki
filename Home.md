@@ -4,7 +4,7 @@ This Wiki provides resources easily editable by the py4cytoscape community.
 
 So far, it has only one branch, which is a cookbook showing how to use py4cytoscape functions.
 
-To access Cookbook or other pages, click on a link in the Sidebar.
+To access [Cookbook](https://github.com/cytoscape/py4cytoscape/wiki/Cookbook) or other pages, click on a link in the Sidebar.
 
 To add more branches, edit the Sidebar (using the pencil icon) in the right margin.
 
