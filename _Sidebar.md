@@ -1,2 +1,2 @@
 ## [Cookbook](Cookbook)
-[First Recipe](First-Recipe)
+[Edit Data Table Then Load](Edit Data Table Then Load)
