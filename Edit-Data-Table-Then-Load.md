@@ -1,14 +1,17 @@
 ## Intent
-Show how a data file can be loaded as a Cytoscape table if it needs a few changes before loading it.
+Show how a Cytoscape table can be loaded from a data file that needs editing before loading.
 
 ## Motivation
-Cytoscape can load table data from a number of file formats, provided that the data file is already formatted for Cytoscape consumption. If this is true, see the Load Data Table From File recipe. If not, Python can easily make such edits, first.
+Cytoscape can load table data from a number of file formats, provided that the data file is already formatted for Cytoscape consumption. If this is true, see the Load Data Table From File recipe. If not, Python can easily make such edits, as described below.
 
 ## Applicability
-The data table must be in a table-oriented format that Pandas' CSV reader can load directly, and must be mappable as a Cytoscape table.
+The data table must be in a table-oriented format that Pandas' CSV reader can load directly, and it must have a column whose values can be used as a key into the Cytoscape table (i.e., they correspond to values in the Cytoscape table).
 
 ## Consequences
-Because the data table is first loaded by Python and manipulated in the Python memory space, it must be transferred to Cytoscape via API call. This requires Python memory and transfer time to Cytoscape. Contrast this to Cytoscape directly loading the table file, which requires no Python memory or transfer time.
+Data tables that don't quite match the standard Cytoscape table formats can be loaded into Cytoscape tables anyway.
+
+## Implications
+Because the data table is first loaded by Python and manipulated in the Python memory space, it must be transferred to Cytoscape via API call. This requires both Python memory and wall-clock time to transfer to Cytoscape. Contrast this to Cytoscape directly loading the table file, which requires no Python memory or transfer time.
 
 ## Sample Code
 Suppose the data is a tab-separated table in [Barabasi/supplementary_tablesS2.txt](https://github.com/bdemchak/cytoscape-jupyter/blob/main/gangsu/Barabasi/supplementary_tableS2.txt) with the column names as the *second* line of the file, and data in subsequent lines:
