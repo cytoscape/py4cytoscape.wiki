@@ -6,5 +6,5 @@ So far, it has only one branch, which is a cookbook showing how to use py4cytosc
 
 To access [Cookbook](https://github.com/cytoscape/py4cytoscape/wiki/Cookbook) or other pages, click on a link in the Sidebar.
 
-To add more branches, edit the Sidebar (using the pencil icon) in the right margin.
+To add more branches, edit the [Sidebar](https://github.com/cytoscape/py4cytoscape/wiki/_Sidebar/_edit) (using the pencil icon) in the right margin.
 
