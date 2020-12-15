@@ -11,7 +11,7 @@ The data table must be in a table-oriented format that Pandas' CSV reader can lo
 Data tables that don't quite match the standard Cytoscape table formats can be loaded into Cytoscape tables anyway.
 
 ## Implications
-Because the data table is first loaded by Python and manipulated in the Python memory space, it must be transferred to Cytoscape via API call. This requires both Python memory and wall-clock time to transfer to Cytoscape. Contrast this to Cytoscape directly loading the table file, which requires no Python memory or transfer time.
+Because the data table is first loaded by Python and manipulated in the Python memory space, it must be transferred to Cytoscape via API call. This requires both Python memory and wall-clock time to transfer to Cytoscape. Contrast this to Cytoscape directly loading the table file (see Load Data Table From File), which requires no Python memory or transfer time.
 
 ## Sample Code
 Suppose the data is a tab-separated table in [Barabasi/supplementary_tablesS2.txt](https://github.com/bdemchak/cytoscape-jupyter/blob/main/gangsu/Barabasi/supplementary_tableS2.txt) with the column names as the *second* line of the file, and data in subsequent lines:
@@ -55,7 +55,7 @@ p4c.load_table_data(disease_table, data_key_column='Disease ID')
 1. The `dtype=` parameter defines Disease ID as a string instead of a number.
 1. The `.rename()` function renames the Name column as Disease Name.
 
-Finally, the 'load_table_data()' function transfers the new `disease_table` to Cytoscape, and matches its Disease ID column values with the Cytoscape node table's Name values. The result is a node table containing the new data values:
+Finally, the 'load_table_data()' function transfers the new `disease_table` to Cytoscape, and matches its Disease ID column values with the Cytoscape node table's Name values (per the `data_key_column=` parameter). The result is a node table containing the new data values:
 
 ```
 shared name    name Disease ID	Name	                                                Disorder class	Size (s) Degree (k)
@@ -64,5 +64,6 @@ shared name    name Disease ID	Name	                                            
 3              3    3	        2-methyl-3-hydroxybutyryl-CoA_dehydrogenase_deficiency	Metabolic	1	 0
 ```
 
-* Related Recipes
+## Related Recipes
+
 Load Data Table From File
