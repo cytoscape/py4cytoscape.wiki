@@ -11,36 +11,55 @@ The data table must be in a table-oriented format that Pandas' CSV reader can lo
 Because the data table is first loaded by Python and manipulated in the Python memory space, it must be transferred to Cytoscape via API call. This requires Python memory and transfer time to Cytoscape. Contrast this to Cytoscape directly loading the table file, which requires no Python memory or transfer time.
 
 ## Sample Code
-Suppose the data is a tab-separated table in [Barabasi/supplementary_tablesS2.txt](https://github.com/bdemchak/cytoscape-jupyter/blob/main/gangsu/Barabasi/supplementary_tableS2.txt) with the column names as the *second* line of the file:
+Suppose the data is a tab-separated table in [Barabasi/supplementary_tablesS2.txt](https://github.com/bdemchak/cytoscape-jupyter/blob/main/gangsu/Barabasi/supplementary_tableS2.txt) with the column names as the *second* line of the file, and data in subsequent lines:
 
-`Supporting Information Table 2. Network characteristics of diseases.						`
-`Disease ID	Name	Disorder class	Size (s)	Degree (k)`
-`1	"17,20-lyase_deficiency"	Endocrine	1	0`
-`3	2-methyl-3-hydroxybutyryl-CoA_dehydrogenase_deficiency	Metabolic	1	0`
+```
+Supporting Information Table 2. Network characteristics of diseases.
+Disease ID	Name	                                                Disorder class	Size (s) Degree (k)
+1	        "17,20-lyase_deficiency"	                        Endocrine	1	 0
+3	        2-methyl-3-hydroxybutyryl-CoA_dehydrogenase_deficiency	Metabolic	1	 0
+...
+```
 
-Assume that there is already a Cytoscape node table whose Name column corresponds to the table's Disease ID. When we want to arrange for each row in the table to be added to the Cytoscape node table row where Cytoscape Name column matches the table's Disease ID.
+Suppose, too, that there is a Cytoscape node table into which this table should be merged:
 
-There are three issues that need solving before loading the table into Cytoscape's node table:
+```
+shared name    name
+1              1
+2              2
+3              3
+```
 
-1. The first line is meaningless ... it should be discarded.
-1. The table's Disease ID column appears to be a number, but it will be used as a key to match Name values in the Cytoscape node table. Cytoscape Name values are already of type String.
-1. The table's Name column (in the second line) conflicts with the Name column already present in the node table. So, we must rename the table's Name column.
+Assume that the Cytoscape node table's Name column values correspond to Disease ID column values in the new table. There are three issues that need solving before loading the new table into Cytoscape's node table:
+
+1. The first line is meaningless, and should be discarded.
+1. The new table's Disease ID column appears to be a number, but it will be used as a key to match Name values in the Cytoscape node table. Cytoscape Name values are already of type String. 
+1. The new table's Name column (in the second line) conflicts with the Name column already present in Cytoscape's node table.
 
 The following code achieves all three objectives, and then downloads the table to Cytoscape as a node table:
 
-`import pandas as df`
-`disease_table = df.read_csv('Barabasi/supplementary_tablesS2.txt', sep='\t', header=1, dtype={'Disease ID':str})`
-`disease_table.rename({'Name': 'Disease Name'}, axis=1, inplace=True)`
-`disease_table`
+```
+import pandas as df
+disease_table = df.read_csv('Barabasi/supplementary_tablesS2.txt', sep='\t', header=1, dtype={'Disease ID':str})
+disease_table.rename({'Name': 'Disease Name'}, axis=1, inplace=True)
+disease_table
 
-`import py4cytoscape as p4c`
-`p4c.load_table_data(disease_table, data_key_column='Disease ID')`
+import py4cytoscape as p4c
+p4c.load_table_data(disease_table, data_key_column='Disease ID')
+```
 
-1. The se1. p='\t' parameter recognizes the file as tab-separated, and the header=1 parameter causes the file line (i.e., 0) to be skipped.
-1. The dtype= parameter defines Disease ID as a string instead of a number.
-1. The .rename() function renames the Name column as Disease Name.
+1. The `sep='\t'` parameter recognizes the file as tab-separated, and the `header=1` parameter causes the first line (i.e., 0) to be skipped.
+1. The `dtype=` parameter defines Disease ID as a string instead of a number.
+1. The `.rename()` function renames the Name column as Disease Name.
 
+Finally, the 'load_table_data()' function transfers the new `disease_table` to Cytoscape, and matches its Disease ID column values with the Cytoscape node table's Name values. The result is a node table containing the new data values:
 
+```
+shared name    name Disease ID	Name	                                                Disorder class	Size (s) Degree (k)
+1              1    1	        "17,20-lyase_deficiency"	                        Endocrine	1	 0
+2              2
+3              3    3	        2-methyl-3-hydroxybutyryl-CoA_dehydrogenase_deficiency	Metabolic	1	 0
+```
 
 * Related Recipes
 Load Data Table From File
