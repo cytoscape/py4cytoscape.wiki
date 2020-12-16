@@ -62,7 +62,8 @@ The resulting Cytoscape table contains the original table merged with the new da
 ```
 shared name    name    ID_REF  IDENTIFIER  GSM1029  GSM1030  GSM1032  GSM1033  GSM1034  Gene title                                    Gene symbol
 851262         851262  25      TFC3        -0.663   0.144    0.605    0.696    0.659    transcription factor TFIIIC subunit TFC3      TFC3
-851260         851260  26      EFB1         0.678   0.343    0.844    -0.072   -0.084   translation elongation factor 1 subunit beta  EFB1         ```
+851260         851260  26      EFB1         0.678   0.343    0.844    -0.072   -0.084   translation elongation factor 1 subunit beta  EFB1        
+```
 
 ## Related Recipes
 
